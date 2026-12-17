@@ -64,7 +64,7 @@ export default function GiftsPage() {
                                 </span>
                             </div>
                             <div className="card__actions">
-                                        <Link to={`/gifts/${gift}/edit`} className="btn">
+                                        <Link to={`/gifts/${gift.id}/edit`} className="btn">
                                         Изменить
                                         </Link>
                                         <button
