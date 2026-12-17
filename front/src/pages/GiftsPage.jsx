@@ -9,7 +9,7 @@ export default function GiftsPage() {
     const [recipients, setRecipients] = useState ([])
 
     useEffect(() => {
-        async function loadGifts() {
+        async function loadData() {
             try {
                 const giftsData = await getGifts()
                 const recipientsData = await getRecipients()
@@ -19,13 +19,18 @@ export default function GiftsPage() {
                 setLoading(false)
             }
         }
-        loadGifts()
+        loadData()
     }, [])
 
     async function handleDelete(id) {
         if (!window.confirm('Удалить подарок?')) return
         await delGift(id)
         setGifts((prev) => prev.filter((gift) => gift.id !== id))
+    }
+
+    function getRecipientName(recipientId){
+        const found = recipients.find((r) => r.id === recipientId)
+        return found ? `${found.name}, ${found.city}` : 'Не указали'
     }
 
     return (
@@ -49,7 +54,7 @@ export default function GiftsPage() {
                             <p className="card__text">{gift.description}</p>
 
                             <div className="card__row">
-                                <span>Получатель: {gift.recipientId}</span>
+                                <span>Получатель: {getRecipientName(gift.recipientId)}</span>
                                 <span
                                     className={`status ${gift.status === 'упакован' ? 'status--done' : 'status--work'
                                         }`}
